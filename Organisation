@@ -1,0 +1,55 @@
+<div class="exam-box">
+  <h2>🎓 Planning Examens 2026</h2>
+  
+  <label>Matière (ex: Électricité, Chimie) :</label>
+  <input type="text" id="matiere" placeholder="Nom de l'examen">
+  
+  <label>Niveau de maîtrise (1 à 10) :</label>
+  <input type="number" id="maitrise" min="1" max="10" placeholder="1 = Difficile, 10 = Maîtrisé">
+  
+  <button onclick="ajouterMatiere()">Ajouter au planning</button>
+  
+  <ul id="listeRevisions"></ul>
+</div>
+body { background: #2c3e50; font-family: 'Segoe UI', sans-serif; padding: 20px; color: white; }
+.exam-box { background: #34495e; padding: 25px; border-radius: 15px; max-width: 450px; margin: auto; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+h2 { text-align: center; color: #f1c40f; border-bottom: 2px solid #f1c40f; padding-bottom: 10px; }
+label { display: block; margin-top: 15px; color: #bdc3c7; }
+input { width: 100%; padding: 12px; margin-top: 5px; border-radius: 8px; border: none; box-sizing: border-box; }
+button { width: 100%; margin-top: 20px; padding: 12px; background: #f1c40f; color: #2c3e50; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 1em; }
+button:hover { background: #d4ac0d; }
+ul { list-style: none; padding: 0; margin-top: 25px; }
+li { background: #ecf0f1; color: #2c3e50; padding: 10px; margin-bottom: 8px; border-radius: 5px; border-left: 10px solid; display: flex; justify-content: space-between; }
+.urgent { border-left-color: #e74c3c; } /* Rouge pour difficile */
+.moyen { border-left-color: #f39c12; }  /* Orange pour moyen */
+.facile { border-left-color: #2ecc71; }  /* Vert pour maîtrisé */
+function ajouterMatiere() {
+  const nom = document.getElementById('matiere').value;
+  const niveau = parseInt(document.getElementById('maitrise').value);
+  const liste = document.getElementById('listeRevisions');
+
+  if (nom === "" || isNaN(niveau)) { alert("Remplissez les champs !"); return; }
+
+  let priorite = "";
+  let conseil = "";
+
+  if (niveau <= 4) {
+    priorite = "urgent";
+    conseil = "Réviser 2h/jour";
+  } else if (niveau <= 7) {
+    priorite = "moyen";
+    conseil = "Réviser 1h/jour";
+  } else {
+    priorite = "facile";
+    conseil = "Simple relecture";
+  }
+
+  const puce = document.createElement('li');
+  puce.className = priorite;
+  puce.innerHTML = `<strong>${nom}</strong> <span>${conseil}</span>`;
+  liste.appendChild(puce);
+  
+  // Réinitialiser les champs
+  document.getElementById('matiere').value = "";
+  document.getElementById('maitrise').value = "";
+}
